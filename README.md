@@ -97,11 +97,6 @@ entities:
 
 Az `entities` kulcsai: `power_import`, `power_export`, `energy_import`, `energy_import_t1`, `energy_import_t2`, `energy_export`, `energy_export_t1`, `energy_export_t2`, `gas`, valamint fázisonként (`_l1`, `_l2`, `_l3`) `voltage`, `current`, `power_import`, `power_export`, például `voltage_l1`.
 
-## Új verzió kiadása
-
-1. Írd le a változásokat a [CHANGELOG.md](CHANGELOG.md) elejére, `## 1.2.0 – dátum` formájú címmel.
-2. Írd át a `VERSION` értékét a `dist/slimmelezer-card.js` fájlban ugyanerre a számra.
-3. Töltsd fel mindkettőt a `main` ágra. A Release munkafolyamat elkészíti a kiadást, a HACS pedig felajánlja a frissítést.
 
 ## English
 
