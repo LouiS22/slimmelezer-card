@@ -9,7 +9,7 @@
  * https://github.com/LouiS22/slimmelezer-card – MIT licenc
  */
 (() => {
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const TAG = "slimmelezer-card";
 
   /* ------------------------------------------------------------------ */
@@ -105,6 +105,9 @@
   const EDITOR_LABELS = {
     hu: {
       name: "Cím",
+      language: "Nyelv",
+      lang_auto: "Home Assistant nyelve",
+      h_language: "Alapértelmezett: magyar.",
       device: "SlimmeLezer eszköz",
       fuse: "Kismegszakító fázisonként",
       range: "Grafikon alapnézete",
@@ -128,10 +131,14 @@
       power_import_p: "Vételezés",
       power_export_p: "Visszatáplálás",
       h_device: "Üresen hagyva a kártya magától megkeresi.",
+      h_range: "Alapértelmezett: 24 óra.",
       h_fuse: "Ha megadod, a sávok ehhez viszonyítanak, és 80% fölött figyelmeztetnek.",
     },
     en: {
       name: "Title",
+      language: "Language",
+      lang_auto: "Home Assistant language",
+      h_language: "Default: Hungarian.",
       device: "SlimmeLezer device",
       fuse: "Breaker rating per phase",
       range: "Default chart range",
@@ -155,6 +162,7 @@
       power_import_p: "Import",
       power_export_p: "Export",
       h_device: "Leave empty to detect it automatically.",
+      h_range: "Default: 24 h.",
       h_fuse: "If set, the bars scale to it and warn above 80%.",
     },
   };
@@ -167,8 +175,12 @@
   const DOWN = "M12 20l7-7h-4.5V4h-5v9H5z";
   const WARN = "M12 2L1 21h22zm1 16h-2v-2h2zm0-4h-2V9h2z";
 
-  const pickLang = (hass) =>
+  const LANGUAGES = ["hu", "en", "auto"];
+  /* A Home Assistant felületének nyelve (a szerkesztőhöz és a language: auto beállításhoz). */
+  const haLang = (hass) =>
     String(hass?.locale?.language || hass?.language || navigator.language || "en").startsWith("hu") ? "hu" : "en";
+  /* A kártya nyelve: alapból magyar. */
+  const cardLang = (config, hass) => (config.language === "auto" ? haLang(hass) : config.language);
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
@@ -327,7 +339,7 @@
     }
 
     static getConfigForm() {
-      const lang = pickLang(document.querySelector("home-assistant")?.hass);
+      const lang = haLang(document.querySelector("home-assistant")?.hass);
       const L = EDITOR_LABELS[lang];
       const ent = (name, device_class) => ({
         name,
@@ -348,16 +360,33 @@
           { name: "device", selector: { device: { filter: [{ integration: "esphome" }] } } },
           {
             type: "grid", name: "", flatten: true, schema: [
-              num("fuse", 1, 200, "A"),
+              {
+                name: "language",
+                selector: {
+                  select: {
+                    mode: "list",
+                    options: [
+                      { value: "hu", label: "Magyar" },
+                      { value: "en", label: "English" },
+                      { value: "auto", label: L.lang_auto },
+                    ],
+                  },
+                },
+              },
               {
                 name: "range",
                 selector: {
                   select: {
-                    mode: "dropdown",
+                    mode: "list",
                     options: ["24h", "7d", "30d"].map((v) => ({ value: v, label: TEXT[lang][`r${v}`] })),
                   },
                 },
               },
+            ],
+          },
+          num("fuse", 1, 200, "A"),
+          {
+            type: "grid", name: "", flatten: true, schema: [
               num("voltage_min", 90, 260, "V"),
               num("voltage_max", 90, 280, "V"),
             ],
@@ -397,11 +426,12 @@
     setConfig(config) {
       if (!config) throw new Error("Invalid configuration");
       const c = {
-        voltage_min: 207, voltage_max: 253, range: "24h",
+        language: "hu", voltage_min: 207, voltage_max: 253, range: "24h",
         show_chart: true, show_phases: true, show_readings: true,
         // A szerkesztőben kiürített mező ne írja felül az alapértéket.
         ...Object.fromEntries(Object.entries(config).filter(([, v]) => v !== undefined && v !== null && v !== "")),
       };
+      if (!LANGUAGES.includes(c.language)) throw new Error('language: "hu", "en" vagy "auto" lehet');
       if (!["24h", "7d", "30d"].includes(c.range)) throw new Error('range: "24h", "7d" vagy "30d" lehet');
       if (!(Number(c.voltage_min) < Number(c.voltage_max))) throw new Error("voltage_min < voltage_max kell legyen");
       if (c.entities && typeof c.entities !== "object") throw new Error("entities: kulcs-érték párok kellenek");
@@ -415,10 +445,9 @@
 
     set hass(hass) {
       const first = !this._hass;
-      const langChanged = !first && pickLang(this._hass) !== pickLang(hass);
       this._hass = hass;
       if (!this._config) return;
-      if (first || langChanged) return this._start();
+      if (first || cardLang(this._config, hass) !== this._lang) return this._start();
       this._resolve();
       this._update();
     }
@@ -447,7 +476,7 @@
     /* ---------------- adatok ---------------- */
 
     _start() {
-      this._lang = pickLang(this._hass);
+      this._lang = cardLang(this._config, this._hass);
       this._t = TEXT[this._lang];
       this._tz = this._hass.config?.time_zone || Intl.DateTimeFormat().resolvedOptions().timeZone;
       this._sig = undefined;

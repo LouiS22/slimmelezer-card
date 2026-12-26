@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SlimmeLezer Card">
+  <rect width="512" height="512" rx="112" fill="#15202b"/>
+  <path d="M80 256C112 92 208 92 248 256Z" fill="#5aa9e0" opacity=".28"/>
+  <path d="M248 256C288 420 372 420 408 256Z" fill="#a07bea" opacity=".28"/>
+  <path d="M80 256H432" stroke="#fff" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/>
+  <g fill="none" stroke-width="40" stroke-linecap="round">
+    <path d="M80 256C112 92 208 92 248 256" stroke="#5aa9e0"/>
+    <path d="M248 256C288 420 372 420 408 256" stroke="#a07bea"/>
+  </g>
+  <circle cx="408" cy="256" r="52" fill="#15202b"/>
+  <circle cx="408" cy="256" r="34" fill="#fff"/>
+</svg>

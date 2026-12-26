@@ -1,5 +1,21 @@
 # Kiadási jegyzék
 
+## 1.1.0 – 2026-12-26
+
+### Új
+
+- Választható nyelv a szerkesztőben vagy a `language` beállítással: `hu` (magyar), `en` (angol) vagy `auto` (a Home Assistant nyelve).
+- Saját ikon a repó leírásában.
+
+### Változott
+
+- A szerkesztőben a grafikon alapnézete rádiógombokkal választható.
+- Az alapértelmezett nyelv a magyar. Eddig a kártya a Home Assistant nyelvét követte; ha ezt szeretnéd megtartani, állítsd be: `language: auto`.
+
+### In English
+
+- New `language` option: `hu`, `en` or `auto`. The card is now in Hungarian by default; set `language: en` for English or `language: auto` to follow Home Assistant as before.
+
 ## 1.0.0 – 2026-12-26
 
 Az első kiadás.

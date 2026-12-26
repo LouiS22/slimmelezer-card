@@ -1,3 +1,5 @@
+<img src="images/icon.png" alt="SlimmeLezer Card ikon" width="96">
+
 # SlimmeLezer Card
 
 Home Assistant-kártya a [SlimmeLezer](https://github.com/zuidwijk/slimmelezer) okosmérő-olvasóhoz (P1 port, ESPHome).
@@ -31,7 +33,8 @@ A mérő kijelzőjén is látható OBIS-kódokkal (1.8.0, 1.8.1, 1.8.2, 2.8.0), 
 - A szenzorokat a gyári ESPHome-nevek alapján magától megtalálja.
 - Amit a mérő nem küld (például gáz vagy fázisonkénti teljesítmény), azt kihagyja.
 - Bármelyik értékre koppintva megnyílik az előzménye.
-- Követi a Home Assistant témáját és nyelvét (magyar vagy angol).
+- Követi a Home Assistant témáját.
+- Magyarul és angolul is használható, az alapértelmezett a magyar.
 
 A képek mintaadatokkal készültek.
 
@@ -75,6 +78,7 @@ fuse: 25
 | Kulcs | Alapérték | Leírás |
 |---|---|---|
 | `name` | Villanyóra | A kártya címe |
+| `language` | `hu` | A kártya nyelve: `hu` (magyar), `en` (angol) vagy `auto` (a Home Assistant nyelve) |
 | `device` | automatikus | Az ESPHome-eszköz azonosítója, ha több van |
 | `fuse` | nincs | Kismegszakító fázisonként, A. Nélküle nincs terhelési figyelmeztetés |
 | `range` | `24h` | A grafikon alapnézete: `24h`, `7d` vagy `30d` |
@@ -95,15 +99,22 @@ Az `entities` kulcsai: `power_import`, `power_export`, `energy_import`, `energy_
 
 ## Új verzió kiadása
 
-1. Írd le a változásokat a [CHANGELOG.md](CHANGELOG.md) elejére, `## 1.1.0 – dátum` formájú címmel.
+1. Írd le a változásokat a [CHANGELOG.md](CHANGELOG.md) elejére, `## 1.2.0 – dátum` formájú címmel.
 2. Írd át a `VERSION` értékét a `dist/slimmelezer-card.js` fájlban ugyanerre a számra.
 3. Töltsd fel mindkettőt a `main` ágra. A Release munkafolyamat elkészíti a kiadást, a HACS pedig felajánlja a frissítést.
 
 ## English
 
-Shows live grid power, today's totals, a 24 h / 7 day / 30 day chart, per-phase current and voltage with warnings, and meter readings. Sensors are detected from the stock SlimmeLezer ESPHome names. The card follows the Home Assistant language (Hungarian or English).
+Shows live grid power, today's totals, a 24 h / 7 day / 30 day chart, per-phase current and voltage with warnings, and meter readings. Sensors are detected from the stock SlimmeLezer ESPHome names. The card is in Hungarian by default; set `language: en` for English, or `language: auto` to follow Home Assistant.
 
-Install: HACS → ⋮ → **Custom repositories** → `https://github.com/LouiS22/slimmelezer-card`, type **Dashboard** → **Download**. Then add `type: custom:slimmelezer-card` to a dashboard. Set `fuse` to your per-phase breaker rating in amps to enable load warnings.
+Install: HACS → ⋮ → **Custom repositories** → `https://github.com/LouiS22/slimmelezer-card`, type **Dashboard** → **Download**. Then add this to a dashboard:
+
+```yaml
+type: custom:slimmelezer-card
+language: en
+```
+
+Set `fuse` to your per-phase breaker rating in amps to enable load warnings.
 
 ## Változások
 
