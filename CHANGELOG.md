@@ -1,0 +1,25 @@
+# Kiadási jegyzék
+
+## 1.0.0 – 2026-12-26
+
+Az első kiadás.
+
+### Funkciók
+
+- Pillanatnyi vételezés vagy visszatáplálás, mai összesítéssel (áram és gáz).
+- Grafikon 24 órás, 7 napos és 30 napos nézettel, rámutatásra pontos értékekkel.
+- Fázisonkénti áram, teljesítmény és feszültség.
+- Figyelmeztetés a kismegszakító 80%-os terhelésétől és a megengedett sávon kívüli feszültségnél.
+- Mérőállások OBIS-kódokkal.
+- Automatikus szenzorfelismerés a gyári SlimmeLezer ESPHome-nevek alapján, kézi felülírással.
+- Vizuális szerkesztő, magyar és angol nyelv, világos és sötét téma.
+- Telepítés HACS-szal.
+
+### Tudnivalók
+
+- Home Assistant 2026.2-n tesztelve, szimulált szenzorokkal. Valódi SlimmeLezeren még nem volt próbálva; a tapasztalatokat az [Issues](https://github.com/LouiS22/slimmelezer-card/issues) oldalon várjuk.
+- A terhelési figyelmeztetéshez meg kell adni a `fuse` értékét.
+
+### In English
+
+First release: live grid power with today's totals, 24 h / 7 day / 30 day chart, per-phase current and voltage with warnings, meter readings, automatic sensor detection, visual editor, Hungarian and English. Tested on Home Assistant 2026.2 with simulated sensors.
