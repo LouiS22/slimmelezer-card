@@ -38,15 +38,19 @@ A mérő kijelzőjén is látható OBIS-kódokkal (1.8.0, 1.8.1, 1.8.2, 2.8.0), 
 
 A képek mintaadatokkal készültek.
 
-## Telepítés HACS-szal
+## Telepítés
 
-[![Megnyitás a HACS-ban](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LouiS22&repository=slimmelezer-card&category=plugin)
+### Home Assistant 2026.11 vagy újabb (Marketplace)
+
+A HACS a 2026.11-es verziótól Marketplace néven a Home Assistant része.
+
+[![Megnyitás a Home Assistantban](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LouiS22&repository=slimmelezer-card&category=plugin)
 
 Vagy kézzel:
 
-1. HACS → jobb felső ⋮ → **Custom repositories**.
-2. Repository: `https://github.com/LouiS22/slimmelezer-card`, Type: **Dashboard** → **Add**.
-3. Keresd meg a **SlimmeLezer Card** kártyát, majd **Download**.
+1. **Beállítások → Marketplace → Hozzáadás hivatkozásból**.
+2. Hivatkozás: `https://github.com/LouiS22/slimmelezer-card`. Ha a típust is kéri, válaszd az **Irányítópult** lehetőséget. Egyéni tárolóhoz GitHub-kapcsolat kell, a Home Assistant végigvezet rajta.
+3. Nyisd meg a **SlimmeLezer Card** oldalát, és telepítsd.
 4. Frissítsd a böngészőt, és add hozzá a kártyát egy irányítópulthoz.
 
 Ha az irányítópult-erőforrásokat YAML-ban kezeled, vedd fel kézzel:
@@ -54,11 +58,20 @@ Ha az irányítópult-erőforrásokat YAML-ban kezeled, vedd fel kézzel:
 ```yaml
 lovelace:
   resources:
-    - url: /hacsfiles/slimmelezer-card/slimmelezer-card.js
+    - url: /local/community/slimmelezer-card/slimmelezer-card.js
       type: module
 ```
 
-## Telepítés HACS nélkül
+### Home Assistant 2026.10 vagy régebbi (HACS)
+
+1. HACS → jobb felső ⋮ → **Custom repositories**.
+2. Repository: `https://github.com/LouiS22/slimmelezer-card`, Type: **Dashboard** → **Add**.
+3. Keresd meg a **SlimmeLezer Card** kártyát, majd **Download**.
+4. Frissítsd a böngészőt, és add hozzá a kártyát egy irányítópulthoz.
+
+YAML-ban kezelt erőforrásoknál az URL: `/hacsfiles/slimmelezer-card/slimmelezer-card.js`.
+
+### Kézi telepítés
 
 Másold a `dist/slimmelezer-card.js` fájlt a `/config/www/` mappába, és vedd fel erőforrásként: `/local/slimmelezer-card.js`, JavaScript-modul.
 
@@ -102,7 +115,12 @@ Az `entities` kulcsai: `power_import`, `power_export`, `energy_import`, `energy_
 
 Shows live grid power, today's totals, a 24 h / 7 day / 30 day chart, per-phase current and voltage with warnings, and meter readings. Sensors are detected from the stock SlimmeLezer ESPHome names. The card is in Hungarian by default; set `language: en` for English, or `language: auto` to follow Home Assistant.
 
-Install: HACS → ⋮ → **Custom repositories** → `https://github.com/LouiS22/slimmelezer-card`, type **Dashboard** → **Download**. Then add this to a dashboard:
+Install:
+
+- **Home Assistant 2026.11 or newer:** **Settings → Marketplace → Add from link**, enter `https://github.com/LouiS22/slimmelezer-card`, then install it. Adding a custom repository needs a GitHub connection.
+- **2026.10 or older:** HACS → ⋮ → **Custom repositories** → the same address, type **Dashboard** → **Download**.
+
+Then add this to a dashboard:
 
 ```yaml
 type: custom:slimmelezer-card

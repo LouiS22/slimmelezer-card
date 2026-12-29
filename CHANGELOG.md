@@ -1,5 +1,19 @@
 # Kiadási jegyzék
 
+## 1.1.1 – 2026-12-29
+
+### Javítva
+
+- A telepítési útmutató a Home Assistant 2026.11-gyel érkezett Marketplace-hez igazodik; a régebbi, HACS-os lépések is megmaradtak.
+
+### Tudnivalók
+
+- A kártya működése nem változott. Home Assistant 2026.12.4-en is tesztelve, szimulált szenzorokkal.
+
+### In English
+
+- Installation instructions updated for the Marketplace built into Home Assistant 2026.11. No functional changes. Also tested on Home Assistant 2026.12.4 with simulated sensors.
+
 ## 1.1.0 – 2026-12-26
 
 ### Új
