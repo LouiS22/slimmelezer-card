@@ -70,7 +70,7 @@ Edit a dashboard, add a card, and search for **SlimmeLezer**.
 
 ## Updating and removing
 
-- **Marketplace:** new versions appear under **Settings → Updates**. Custom repositories are checked less often, about every two days; to check now, open the card's page and select **Update information** in the ⋮ menu. The same menu removes the card.
+- **Marketplace:** new versions appear under **Settings → Updates**. Custom repositories are checked less often, about every two days; to check now, open the card's page and select **Refresh information** in the ⋮ menu. The same menu removes the card.
 - **HACS:** use the card's ⋮ menu.
 - **Manual:** replace the file in `/config/www/`.
 
