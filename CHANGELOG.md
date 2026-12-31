@@ -1,5 +1,20 @@
 # Kiadási jegyzék
 
+## 1.1.2 – 2026-12-31
+
+### Dokumentáció
+
+- Új fejezetek: előfeltételek, frissítés és eltávolítás, hibaelhárítás.
+- Teljes táblázat a felismert szenzorokról és az `entities` kulcsairól.
+- Minden beállítás részletes leírása, teljes YAML-példával.
+- Önálló, teljes angol leírás: [README.en.md](https://github.com/LouiS22/slimmelezer-card/blob/main/README.en.md).
+
+A kártya működése nem változott.
+
+### In English
+
+- Documentation only: requirements, updating, troubleshooting, a full sensor table, and a complete [English README](https://github.com/LouiS22/slimmelezer-card/blob/main/README.en.md). No functional changes.
+
 ## 1.1.1 – 2026-12-29
 
 ### Javítva
