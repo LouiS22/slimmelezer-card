@@ -9,7 +9,7 @@
  * https://github.com/LouiS22/slimmelezer-card – MIT licenc
  */
 (() => {
-  const VERSION = "1.1.2";
+  const VERSION = "1.1.3";
   const TAG = "slimmelezer-card";
 
   /* ------------------------------------------------------------------ */

@@ -1,5 +1,14 @@
 # Kiadási jegyzék
 
+## 1.1.3 – 2027-01-01
+
+### Dokumentáció
+
+- A Marketplace-ben a kártya oldalán már nem jelennek meg a telepítési lépések, mert ott a Telepítés gomb is látszik.
+- A haladó mód bekapcsolása már csak a régebbi Home Assistantoknál szerepel.
+
+A kártya működése nem változott.
+
 ## 1.1.2 – 2026-12-31
 
 ### Dokumentáció
