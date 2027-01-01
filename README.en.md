@@ -25,6 +25,7 @@ Values your meter does not send are left out. Tap any value to open its history.
 - **A working SlimmeLezer** already added through the ESPHome integration, with sensors that show values.
 - **Recorder** (on by default), used for the chart and today's totals.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Home Assistant 2026.11 or newer (Marketplace)
@@ -60,11 +61,12 @@ With YAML resources, the URL is `/hacsfiles/slimmelezer-card/slimmelezer-card.js
 
 1. Download `slimmelezer-card.js` from the [latest release](https://github.com/LouiS22/slimmelezer-card/releases/latest).
 2. Copy it to `/config/www/`. If you just created the `www` folder, restart Home Assistant.
-3. Under **Settings → Dashboards → ⋮ → Resources**, add `/local/slimmelezer-card.js` as a JavaScript module. If you can't see this menu item, turn on advanced mode in your profile.
+3. Under **Settings → Dashboards → ⋮ → Resources**, add `/local/slimmelezer-card.js` as a JavaScript module. If you can't see this menu item on an older Home Assistant, turn on advanced mode in your profile.
 
 Remove this resource if you later switch to the Marketplace or HACS, or the old copy will load as well.
+<!-- ha-marketplace:exclude-end -->
 
-### Add the card
+## Add the card
 
 Edit a dashboard, add a card, and search for **SlimmeLezer**.
 

@@ -48,6 +48,7 @@ A képek mintaadatokkal készültek.
 
 E.ON-mérőnél az ESPHome [DSMR-leírása](https://esphome.io/components/sensor/dsmr.html) szerint a `crc_check` értékét `false`-ra kell állítani a SlimmeLezer konfigurációjában.
 
+<!-- ha-marketplace:exclude-start -->
 ## Telepítés
 
 ### Home Assistant 2026.11 vagy újabb (Marketplace)
@@ -85,11 +86,12 @@ YAML-ban kezelt erőforrásoknál az URL: `/hacsfiles/slimmelezer-card/slimmelez
 
 1. Töltsd le a `slimmelezer-card.js` fájlt a [legújabb kiadásból](https://github.com/LouiS22/slimmelezer-card/releases/latest).
 2. Másold a `/config/www/` mappába. Ha a `www` mappát most hoztad létre, indítsd újra a Home Assistantot.
-3. **Beállítások → Irányítópultok → ⋮ → Erőforrások**: vedd fel a `/local/slimmelezer-card.js` címet JavaScript-modulként. Ha nem látod ezt a menüpontot, kapcsold be a profilodban a haladó módot.
+3. **Beállítások → Irányítópultok → ⋮ → Erőforrások**: vedd fel a `/local/slimmelezer-card.js` címet JavaScript-modulként. Ha régebbi Home Assistanton nem látod ezt a menüpontot, kapcsold be a profilodban a haladó módot.
 
 Ha később Marketplace-re vagy HACS-ra váltasz, töröld ezt az erőforrást, különben a régi változat is betöltődik.
+<!-- ha-marketplace:exclude-end -->
 
-### A kártya hozzáadása
+## A kártya hozzáadása
 
 Az irányítópult szerkesztésekor válaszd a **Kártya hozzáadása** lehetőséget, és keresd meg a **SlimmeLezer** kártyát. A szenzorokat magától megtalálja, csak a kismegszakító értékét érdemes megadnod.
 
